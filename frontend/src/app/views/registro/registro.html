@@ -1,0 +1,93 @@
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">Registro de usuario</h5>
+        </div>
+
+        <div class="card-body">
+          @if (error()) {
+            <div class="alert alert-danger" role="alert">
+              {{ error() }}
+            </div>
+          }
+
+          <form [formGroup]="frmRegistro" novalidate (ngSubmit)="registrar()">
+            <div class="mb-3">
+              <label for="nombre" class="form-label">Nombre completo</label>
+              <input
+                id="nombre"
+                type="text"
+                class="form-control"
+                formControlName="nombre"
+                autocomplete="name"
+                [class.is-invalid]="invalido('nombre')"
+                placeholder="Ej. Ana Pérez"
+              />
+              @if (frmRegistro.controls.nombre.hasError('required')) {
+                <div class="invalid-feedback">El nombre es requerido.</div>
+              }
+              @if (frmRegistro.controls.nombre.hasError('maxlength')) {
+                <div class="invalid-feedback">Máximo 100 caracteres.</div>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label for="correo" class="form-label">Correo electrónico</label>
+              <input
+                id="correo"
+                type="email"
+                class="form-control"
+                formControlName="correo"
+                autocomplete="email"
+                [class.is-invalid]="invalido('correo')"
+                placeholder="usuario@correo.com"
+              />
+              <div class="invalid-feedback">Ingrese un correo válido.</div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-4">
+                <label for="password" class="form-label">Contraseña</label>
+                <input
+                  id="password"
+                  type="password"
+                  class="form-control"
+                  formControlName="password"
+                  autocomplete="new-password"
+                  [class.is-invalid]="invalido('password')"
+                />
+                <div class="invalid-feedback">Mínimo 6 caracteres.</div>
+              </div>
+
+              <div class="col-md-6 mb-4">
+                <label for="confirmar" class="form-label">Confirmar contraseña</label>
+                <input
+                  id="confirmar"
+                  type="password"
+                  class="form-control"
+                  formControlName="confirmar"
+                  autocomplete="new-password"
+                  [class.is-invalid]="confirmacionInvalida()"
+                />
+                <div class="invalid-feedback">Las contraseñas no coinciden.</div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100" [disabled]="enviando()">
+              @if (enviando()) {
+                <span class="spinner-border spinner-border-sm"></span>
+              }
+              Registrarse
+            </button>
+          </form>
+        </div>
+
+        <div class="card-footer bg-white text-center">
+          ¿Ya tiene una cuenta? <a routerLink="/login">Inicie sesión</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
